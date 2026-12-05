@@ -2,7 +2,7 @@
 
 ## Summary
 KPI scorecard, SQL analysis, RFM/cohort analysis and A/B test evaluation for PesaPap, a Kenyan digital-payments start-up.
-**Headline recommendation:** <roll out / staged rollout> the simplified onboarding screen (+__ pp conversion, p = __).
+**Headline recommendation:** Staged rollout of the simplified onboarding screen (+3.34 pp conversion, p = 0.0052).
 
 ## Tables
 | Table | Primary key | Foreign key | Description |

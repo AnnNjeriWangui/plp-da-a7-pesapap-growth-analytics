@@ -1,4 +1,4 @@
-o: Head of Growth | From: <Ann Njeri> | Date: 5 December 2026
+To: Head of Growth | From: Ann Njeri | Date: 5 December 2026
 
 Result
 

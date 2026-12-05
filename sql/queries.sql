@@ -20,7 +20,7 @@ FROM transactions t
 JOIN users u ON u.user_id = t.user_id
 WHERE t.txn_date >= u.signup_date;
 
--- Q-a (⚠️ assumed): How many signups, active users and total transaction value (GMV) are there per month?
+-- Q-a: How many signups, active users and total transaction value (GMV) are there per month?
 SELECT strftime('%Y-%m', txn_date)  AS month,
        COUNT(*)                     AS txn_count,
        COUNT(DISTINCT user_id)      AS active_users,
@@ -29,7 +29,7 @@ FROM clean_transactions
 GROUP BY month
 ORDER BY month;
 
--- Q-b (⚠️ assumed): Which products drive the most transactions and value, and what is each product's share of GMV?
+-- Q-b: Which products drive the most transactions and value, and what is each product's share of GMV?
 SELECT product,
        COUNT(*)                                                    AS txn_count,
        SUM(amount)                                                 AS gmv_kes,
@@ -39,7 +39,7 @@ FROM clean_transactions
 GROUP BY product
 ORDER BY gmv_kes DESC;
 
--- Q-c (⚠️ assumed): What share of signups from each acquisition channel became active (made 1+ valid transaction)?
+-- Q-c: What share of signups from each acquisition channel became active (made 1+ valid transaction)?
 SELECT u.acquisition_channel,
        COUNT(DISTINCT u.user_id)  AS signups,
        COUNT(DISTINCT t.user_id)  AS activated,
@@ -49,7 +49,7 @@ LEFT JOIN clean_transactions t ON t.user_id = u.user_id
 GROUP BY u.acquisition_channel
 ORDER BY activation_pct DESC;
 
--- Q-d (⚠️ assumed): How do counties compare on users, active users, GMV and GMV per user?
+-- Q-d: How do counties compare on users, active users, GMV and GMV per user?
 SELECT u.county,
        COUNT(DISTINCT u.user_id)                     AS users,
        COUNT(DISTINCT t.user_id)                     AS active_users,
@@ -60,7 +60,7 @@ LEFT JOIN clean_transactions t ON t.user_id = u.user_id
 GROUP BY u.county
 ORDER BY gmv_kes DESC;
 
--- Q-e (⚠️ assumed): Who are the top 10 users by total transaction value?
+-- Q-e: Who are the top 10 users by total transaction value?
 SELECT t.user_id,
        u.county,
        u.acquisition_channel,
@@ -72,7 +72,7 @@ GROUP BY t.user_id, u.county, u.acquisition_channel
 ORDER BY total_kes DESC
 LIMIT 10;
 
--- Q-f (⚠️ assumed): How many valid transactions does each active user make (distribution)?
+-- Q-f: How many valid transactions does each active user make (distribution)?
 WITH per_user AS (
     SELECT user_id, COUNT(*) AS n_txn
     FROM clean_transactions
@@ -84,7 +84,7 @@ FROM per_user
 GROUP BY n_txn
 ORDER BY n_txn;
 
--- Q-g (⚠️ assumed): What is month-over-month GMV growth, and is each month growing or declining?
+-- Q-g: What is month-over-month GMV growth, and is each month growing or declining?
 -- (CTE + CASE WHEN + LAG)
 WITH monthly AS (
     SELECT strftime('%Y-%m', txn_date) AS month,
@@ -109,7 +109,7 @@ SELECT month,
 FROM with_prev
 ORDER BY month;
 
--- Q-h (⚠️ assumed): What is month-over-month change in ACTIVE USERS, and how is each month classified?
+-- Q-h: What is month-over-month change in ACTIVE USERS, and how is each month classified?
 -- (CTE + CASE WHEN + LAG)
 WITH monthly AS (
     SELECT strftime('%Y-%m', txn_date) AS month,
