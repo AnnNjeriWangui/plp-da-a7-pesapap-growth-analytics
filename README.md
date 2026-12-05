@@ -17,7 +17,7 @@ Some transactions occur before the user's signup date. They are excluded through
 ## How to run
 1. `pip install -r requirements.txt`
 2. `python generate_data.py` (creates the CSVs, seed 77)
-3. Open `pesapap_analysis.ipynb` and run all cells (builds `pesapap.db` and runs `sql/queries.sql`)
+3. Open `pesapap_analysis.ipynb` ([Open in Google Colab](https://colab.research.google.com/drive/13SZtJy7mIXVvGyIFDkTQJ7rX9z9otFPC?usp=sharing)) and run all cells (builds `pesapap.db` and runs `sql/queries.sql`)
 
 ## Repo structure
 generate_data.py · sql/queries.sql · pesapap_analysis.ipynb · reports/growth_memo.md
